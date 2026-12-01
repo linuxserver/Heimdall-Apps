@@ -1,0 +1,10 @@
+{
+  "appid": "7d444971006599b086256e6e1d4b13ffd55f226d",
+  "name": "Wallos",
+  "website": "https://wallosapp.com/",
+  "license": "GNU General Public License v3.0 only",
+  "description": "Self-hostable web application designed to empower you in managing your finances with ease. Wallos simplifies the process of tracking expenses and helps you gain better control over your finances.",
+  "enhanced": false,
+  "tile_background": "dark",
+  "icon": "wallos.svg"
+}
