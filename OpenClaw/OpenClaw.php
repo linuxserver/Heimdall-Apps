@@ -201,8 +201,10 @@ class OpenClaw extends \App\SupportedApps implements \App\EnhancedApps
         }
         if ($statusLine === false || ! preg_match('/^HTTP\/1\.[01] 101\b/', $statusLine)) {
             $error = null;
-            if (is_string($statusLine) && preg_match('/^HTTP\/1\.[01] 403\b/', $statusLine)
-                && $contentLength > 0 && $contentLength <= 4096) {
+            if (
+                is_string($statusLine) && preg_match('/^HTTP\/1\.[01] 403\b/', $statusLine)
+                && $contentLength > 0 && $contentLength <= 4096
+            ) {
                 $body = $this->readExact($socket, $contentLength);
                 $error = $body === null ? null : json_decode($body, true);
             }
