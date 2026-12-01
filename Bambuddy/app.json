@@ -2,8 +2,8 @@
   "appid": "7983e0a997ea849f144958367776bd2b23e063d2",
   "name": "Bambuddy",
   "website": "https://github.com/maziggy/bambuddy",
-  "license": "GNU General Public License v3.0 or later",
-  "description": "Bambuddy is a free, open-source, and self-hosted print management system and command center designed specifically for Bambu Lab 3D printers.\nIt serves as a completely cloud-free alternative to the official Bambu Cloud, allowing you to control either a single machine or an entire print farm entirely over your local network.",
+  "license": "GNU Affero General Public License v3.0",
+  "description": "Bambuddy is a free, open-source, and self-hosted print management system and command center designed specifically for Bambu Lab 3D printers. It serves as a completely cloud-free alternative to the official Bambu Cloud, allowing you to control either a single machine or an entire print farm entirely over your local network.",
   "enhanced": false,
   "tile_background": "dark",
   "icon": "bambuddy.png"
