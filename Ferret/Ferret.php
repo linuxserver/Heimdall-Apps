@@ -19,7 +19,10 @@ class Ferret extends \App\SupportedApps implements \App\EnhancedApps
     public function livestats()
     {
         $status = "inactive";
-        $data = [];
+        $data = [
+            "things" => 0,
+            "attention" => 0,
+        ];
         $res = parent::execute($this->url("api/v1/summary"), $this->attrs());
         if ($res !== null && $res->getStatusCode() === 200) {
             $details = json_decode($res->getBody(), true);
