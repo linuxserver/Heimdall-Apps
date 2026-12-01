@@ -4,7 +4,7 @@
   "website": "https://www.wavelog.org/",
   "license": "MIT License",
   "description": "Wavelog is an open source and self-hosted logging software for amateur radio operators. It serves as a log book for QSOs (connections in the amateur radio world) and tracks their confirmation via external websites.",
-  "enhanced": false,
+  "enhanced": true,
   "tile_background": "dark",
   "icon": "wavelog.png"
 }
