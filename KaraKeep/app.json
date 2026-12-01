@@ -1,0 +1,10 @@
+{
+  "appid": "9ef496a79646d189fefe356cf4436963aa6054da",
+  "name": "KaraKeep",
+  "website": "https://karakeep.com/",
+  "license": "GNU Affero General Public License v3.0",
+  "description": "Karakeep (previously Hoarder) is a self-hostable bookmark-everything app with a touch of AI for the data hoarders out there.",
+  "enhanced": false,
+  "tile_background": "dark",
+  "icon": "karakeep.png"
+}
