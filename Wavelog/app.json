@@ -3,7 +3,7 @@
   "name": "Wavelog",
   "website": "https://www.wavelog.org/",
   "license": "MIT License",
-  "description": "Wavelog is a open source and self-hosted logging software for amateur radio operators. It servers as a log book for QSOs (connections in the amateur radio world) and tracks their confirmation via external websites.\n\nIt features an API and can therefore be an enhanced app, that could for example display the number of connections made today and in total.\n\nThe icon was taken from the Wavelog repository (https://github.com/wavelog/wavelog/blob/ca2ed3d4fdf2420a05fe2a0cb8b701e896669f71/assets/logo/wavelog_logo_darkly.png) and modified per the wiki. While it is \"only\" a png, it's at least MIT licensed.\n\nI already have a working prototype of the integration running with my local Heimdall instance and plan also to provide an MR.",
+  "description": "Wavelog is an open source and self-hosted logging software for amateur radio operators. It serves as a log book for QSOs (connections in the amateur radio world) and tracks their confirmation via external websites.",
   "enhanced": false,
   "tile_background": "dark",
   "icon": "wavelog.png"
