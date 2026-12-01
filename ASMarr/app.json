@@ -1,0 +1,10 @@
+{
+  "appid": "6beea10560f73ce6dd0953a9f823c030294ca759",
+  "name": "ASMarr",
+  "website": "https://github.com/StonyTark1117/ASMarr",
+  "license": "Other",
+  "description": "ASMarr is a self-hosted ASMR media library manager for tracking creators, discovery, acquisitions, imports, queue state, Plex indexing, and playlists.",
+  "enhanced": false,
+  "tile_background": "dark",
+  "icon": "asmarr.svg"
+}
