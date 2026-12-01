@@ -30,24 +30,25 @@ class evcc extends \App\SupportedApps implements \App\EnhancedApps // phpcs:igno
         // execute() returns null on a failed connection (it never throws), so guard
         // before reading the body.
         $res = parent::execute($this->url('api/state'), $this->getAttrs());
-        if ($res !== null) {
+        if ($res !== null && $res->getStatusCode() === 200) {
             $json = json_decode($res->getBody());
-            // The evcc /api/state response is a flat JSON object - there is no
-            // "result" wrapper. Fields vary by configuration, so read each one
-            // defensively.
-            if ($json !== null && isset($json->apiReady) && $json->apiReady === true) {
+            // evcc returns a flat object from /api/state. Releases before
+            // August 2025 wrapped it in a "result" object, so accept both. Fields
+            // vary by configuration, so read each one defensively.
+            $state = is_object($json->result ?? null) ? $json->result : $json;
+            if (is_object($state)) {
                 $status = 'active';
 
                 // pvPower is only present when a PV meter is configured (grid-only
                 // setups omit it); default to 0 so the tile still renders.
-                $pvWatts = isset($json->pvPower) ? (float) $json->pvPower : 0.0;
+                $pvWatts = isset($state->pvPower) ? (float) $state->pvPower : 0.0;
                 $data['pv'] = $this->formatKw($pvWatts);
 
                 // Sum chargePower across all loadpoints - loadpoints is evcc's core
                 // config and effectively always present.
                 $chargeWatts = 0.0;
-                if (isset($json->loadpoints) && is_array($json->loadpoints)) {
-                    foreach ($json->loadpoints as $lp) {
+                if (isset($state->loadpoints) && is_array($state->loadpoints)) {
+                    foreach ($state->loadpoints as $lp) {
                         if (isset($lp->chargePower)) {
                             $chargeWatts += (float) $lp->chargePower;
                         }
