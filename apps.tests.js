@@ -20,6 +20,7 @@ const APPID_EXCEPTIONS = new Set([
     "Hydrawise",
     "ISPConfig",
     "InfCloud",
+    "Karakeep",
     "Maintainerr",
     "OpenCCU",
     "Pinchflat",
