@@ -2,11 +2,11 @@
 <div class="items">
     <div class="input">
         <label>{{ strtoupper(__('app.url')) }}</label>
-        {!! Form::text('config[override_url]', null, array('placeholder' => __('app.apps.override'), 'id' => 'override_url', 'class' => 'form-control')) !!}
+        {!! Form::text('config[override_url]', isset($item) ? ($item->getconfig()->override_url ?? null) : null, array('placeholder' => __('app.apps.override'), 'id' => 'override_url', 'class' => 'form-control')) !!}
     </div>
     <div class="input">
-        <label>{{ __('app.apps.apikey') }} (API Key)</label>
-        {!! Form::text('config[access_token]', null, array('placeholder' => __('app.apps.apikey'), 'data-config' => 'access_token', 'class' => 'form-control config-item')) !!}
+        <label>{{ __('app.apps.apikey') }} (read-only)</label>
+        {!! Form::text('config[access_token]', isset($item) ? ($item->getconfig()->access_token ?? null) : null, array('placeholder' => 'CASHPILOT_READONLY_API_KEY', 'data-config' => 'access_token', 'class' => 'form-control config-item')) !!}
     </div>
     <div class="input">
         <button style="margin-top: 32px;" class="btn test" id="test_config">Test</button>
