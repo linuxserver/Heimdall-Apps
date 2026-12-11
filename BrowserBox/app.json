@@ -1,7 +1,7 @@
 {
   "appid": "64c12155361d804331fdb81b79e41fb2efb49dcb",
   "name": "BrowserBox",
-  "website": "https://browserbox.io/go/int-heimdall?to=evaluate",
+  "website": "https://browserbox.io/go/int-heimdall?to=truenas",
   "license": "Commercial/Proprietary",
   "description": "Commercial self-hosted remote browser isolation (RBI) platform that streams a full remote Chrome session to any browser with DLP controls and optional reverse proxy, Docker, Tor, ZeroTier, or Cloudflare Tunnel access.",
   "enhanced": false,
