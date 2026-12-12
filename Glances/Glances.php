@@ -6,13 +6,20 @@ class Glances extends \App\SupportedApps implements \App\EnhancedApps
 {
     public $config;
 
+    // Glances API version (4 or 5), detected once per request.
+    private $apiVersion = null;
+
     public function __construct()
     {
     }
 
     public function test()
     {
-        $test = parent::appTest($this->url("status"));
+        // Glances 5 moved the status endpoint from api/<n>/status to /status.
+        $statusUrl = $this->apiVersion() === 5
+            ? parent::normaliseurl($this->config->url) . "status"
+            : $this->url("status");
+        $test = parent::appTest($statusUrl);
         echo $test->status;
     }
 
@@ -84,8 +91,19 @@ class Glances extends \App\SupportedApps implements \App\EnhancedApps
 
     public function url($endpoint)
     {
-        $api_url = parent::normaliseurl($this->config->url) . "api/4/" . $endpoint;
+        $api_url = parent::normaliseurl($this->config->url) . "api/" . $this->apiVersion() . "/" . $endpoint;
         return $api_url;
+    }
+
+    // Glances 5.0 serves only api/5/, Glances 4.x only api/4/.
+    // Ask api/5/version once; anything but a 200 means a 4.x server.
+    private function apiVersion()
+    {
+        if ($this->apiVersion === null) {
+            $res = parent::execute(parent::normaliseurl($this->config->url) . "api/5/version");
+            $this->apiVersion = ($res !== null && $res->getStatusCode() === 200) ? 5 : 4;
+        }
+        return $this->apiVersion;
     }
 
     public static function getAvailableStats()
