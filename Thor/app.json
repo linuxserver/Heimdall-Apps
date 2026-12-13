@@ -1,0 +1,10 @@
+{
+  "appid": "b750bf91c273e4f3ddb4f320d7202fe3ec31f456",
+  "name": "Thor",
+  "website": "https://github.com/Samsung-Loki/Thor",
+  "license": "Mozilla Public License 2.0",
+  "description": "Thor Flash Utility is a C# flashing utility for Samsung devices, supporting Odin sessions and direct flashing of NAND, bootloader, EFS and PIT data on Linux.",
+  "enhanced": false,
+  "tile_background": "dark",
+  "icon": "thor.svg"
+}
