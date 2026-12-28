@@ -27,8 +27,15 @@ class Plex extends \App\SupportedApps implements \App\EnhancedApps
     {
         $status = "inactive";
         $data = [];
-        if ($this->config->section_1_key > 0) {
-            $res = parent::execute($this->url("/library/sections/{$this->config->section_1_key}/all"), $this->attrs());
+
+        // A missing token field is different from an explicitly blank token.
+        if (!is_object($this->config) || !property_exists($this->config, "token")) {
+            return parent::getLiveStats($status, $data);
+        }
+
+        $section1 = $this->getConfigValue("section_1_key", 0);
+        if ($section1 > 0) {
+            $res = parent::execute($this->url("/library/sections/{$section1}/all"), $this->attrs());
             $body = $res->getBody();
             $xml = simplexml_load_string(
                 $body,
@@ -42,8 +49,9 @@ class Plex extends \App\SupportedApps implements \App\EnhancedApps
             }
         }
 
-        if ($this->config->section_2_key > 0) {
-            $res = parent::execute($this->url("/library/sections/{$this->config->section_2_key}/all"), $this->attrs());
+        $section2 = $this->getConfigValue("section_2_key", 0);
+        if ($section2 > 0) {
+            $res = parent::execute($this->url("/library/sections/{$section2}/all"), $this->attrs());
             $body = $res->getBody();
             $xml = simplexml_load_string(
                 $body,
