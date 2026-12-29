@@ -1,0 +1,10 @@
+{
+  "appid": "9d388fb12519cc25a349607af4ba7e0cef63d43d",
+  "name": "Zipline Runners",
+  "website": "https://zipline.fast",
+  "license": "Commercial/Proprietary",
+  "description": "Managed Linux runners for GitHub Actions. The web app shows every run with its live log and what it cost.",
+  "enhanced": false,
+  "tile_background": "dark",
+  "icon": "ziplinerunners.svg"
+}
