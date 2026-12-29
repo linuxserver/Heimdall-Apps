@@ -1,0 +1,10 @@
+{
+  "appid": "a15d62befa09c57d73d8fff4a0afc37989ad28cc",
+  "name": "Vestigo",
+  "website": "https://github.com/cmgfender/playtracker",
+  "license": "MIT License",
+  "description": "Vestigo is a self-hosted game tracker. It keeps your play time, sessions and achievements from Steam, Xbox, PlayStation, Nintendo and more in one place.",
+  "enhanced": true,
+  "tile_background": "dark",
+  "icon": "vestigo.svg"
+}
