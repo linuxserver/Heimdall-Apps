@@ -15,7 +15,7 @@
 			{!! Form::select(
 				'config[version]',
 				['5' => 'v5', '6' => 'v6'],
-				isset($item) ? $item->getconfig()->version : null,
+				isset($item) ? ($item->getconfig()->version ?? null) : null,
 				['data-config' => 'version', 'class' => 'form-control config-item'],
 			) !!}
 		</div>
